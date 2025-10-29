@@ -1,0 +1,27 @@
+environment:
+  id: MiniGrid-Empty-5x5-v0
+
+logging:
+  level: DEBUG
+  use_tensorboard: True
+  tensorboard_log: ./ppo_tensorboard/
+
+ensemble:
+  num: 3
+  features_dim: 128
+  total_timesteps: 60_000
+
+max_ent:
+  p_norm: 2
+  neighborhood_size: 3
+  total_timesteps: 100_000
+  recurrent: False
+  recurrent_hidden_size: 512
+
+exp_gen:
+  alpha: 0.5
+  horizon: 500
+  consensus_threshold: 2
+  use_pixel_image: False
+  tile_size: 2
+  n_runs: 5
